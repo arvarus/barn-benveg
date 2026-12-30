@@ -18,7 +18,7 @@
     },
     "./package.json": "./package.json"
   },
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },
@@ -27,7 +27,7 @@
     "bin",
     "!bin/*.test.*",
     "!bin/.tsbuildinfo",
-    "gpl-3.0.txt"
+    "LICENSE"
   ],
   "scripts": {
     "compile": "tsc -b tsconfig.build.json",
