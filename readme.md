@@ -170,4 +170,4 @@ See [CHANGELOG.md](https://github.com/arvarus/barn-benveg/blob/master/CHANGELOG.
 
 ## License
 
-GPL-3.0-only
+[MIT](LICENSE). Versions up to 4.1.0 remain under GPL-3.0-only.

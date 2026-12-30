@@ -56,6 +56,6 @@ export default defineConfig({
       pattern: 'https://github.com/arvarus/barn-benveg/edit/master/docs/:path',
       text: 'Edit this page on GitHub',
     },
-    footer: { message: 'Released under the GPL-3.0-only License.' },
+    footer: { message: 'Released under the MIT License.' },
   },
 });
