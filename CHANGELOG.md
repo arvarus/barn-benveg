@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.0](https://github.com/arvarus/barn-benveg/compare/v4.1.0...v4.2.0) (2026-12-30)
+
+
+### Features
+
+* **license:** relicense from GPL-3.0-only to MIT ([#75](https://github.com/arvarus/barn-benveg/issues/75)) ([ab67548](https://github.com/arvarus/barn-benveg/commit/ab6754835e0cd732bb2d8920f40fa06c1aca31f9))
+
 ## [4.1.0](https://github.com/arvarus/barn-benveg/compare/v4.0.2...v4.1.0) (2026-12-04)
 
 
