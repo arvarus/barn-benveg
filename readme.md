@@ -164,6 +164,8 @@ Commits and pull request titles follow [Conventional Commits](https://www.conven
 
 Releases are automated by [release-please](https://github.com/googleapis/release-please): a release pull request is kept open on `master` (version bump and `CHANGELOG.md` from the commits); merging it creates the tag and the GitHub release, then publishes the package to npm.
 
+Once the package is published, the release is announced on Discord (title, link and release notes, in English, on the English and French channels). The webhook URLs are the optional repository secrets `DISCORD_WEBHOOK_URL_EN` and `DISCORD_WEBHOOK_URL_FR` (Settings > Secrets and variables > Actions): a missing one is skipped, and with neither nothing is announced.
+
 ## Changelog
 
 See [CHANGELOG.md](https://github.com/arvarus/barn-benveg/blob/master/CHANGELOG.md) and the [GitHub releases](https://github.com/arvarus/barn-benveg/releases).
