@@ -2,7 +2,8 @@ name: Release
 
 # Keeps a release pull request open on master: version bump in package.json + CHANGELOG.md, built
 # from the Conventional Commits merged since the last release. Merging it tags the release and
-# creates the GitHub release, then the package is published to npm. Requires the
+# creates the GitHub release, then the package is published to npm and, once published, the release
+# is announced on Discord (English and French channels, message in English in both). Requires the
 # RELEASE_PLEASE_TOKEN secret: a fine-grained token on this repository with read and write access
 # to Contents and Pull requests. Events from GITHUB_TOKEN don't trigger workflows, so with it the
 # required checks wouldn't run on the release pull request without a manual approval.
@@ -11,6 +12,10 @@ name: Release
 # --ignore-scripts and without a restored cache, because it holds `id-token: write`. The npm trusted
 # publisher of the package (npmjs.com > package settings) must be configured for the workflow
 # `release-please.yml` and the environment `npm`.
+#
+# The notify job reads the webhook URLs from the repository secrets DISCORD_WEBHOOK_URL_EN and
+# DISCORD_WEBHOOK_URL_FR (Settings > Secrets and variables > Actions, not the `npm` environment).
+# Both are optional: a missing one is skipped, and with neither nothing is announced.
 on:
   push:
     branches: [master]
@@ -57,3 +62,32 @@ jobs:
       - run: npm run compile
       - run: npm test
       - run: npm publish --access public --provenance
+
+  notify:
+    name: Announce on Discord
+    # Skipped unless both succeed: `publish` itself only runs when a release was created.
+    needs: [release-please, publish]
+    runs-on: ubuntu-latest
+    # Reads the release only.
+    permissions:
+      contents: read
+    steps:
+      - name: Post the release on Discord
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+          DISCORD_WEBHOOK_URLS: ${{ secrets.DISCORD_WEBHOOK_URL_EN }} ${{ secrets.DISCORD_WEBHOOK_URL_FR }}
+        run: |
+          if [ -z "${DISCORD_WEBHOOK_URLS// /}" ]; then
+            echo "No Discord webhook is set: nothing to announce."
+            exit 0
+          fi
+          url="$(gh release view "$TAG" --json url --jq .url)"
+          # An embed description holds 4096 characters at most.
+          notes="$(gh release view "$TAG" --json body --jq .body | head -c 3500)"
+          payload="$(jq -n --arg title "barn-benveg $TAG" --arg url "$url" --arg notes "$notes" \
+            '{embeds: [{title: $title, url: $url, description: $notes, color: 5814783}]}')"
+          for webhook in $DISCORD_WEBHOOK_URLS; do
+            curl -fsS -H 'Content-Type: application/json' -d "$payload" "$webhook"
+          done
